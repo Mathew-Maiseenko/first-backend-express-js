@@ -1,3 +1,5 @@
+import { UploadedFile } from 'express-fileupload'
+import filesService from '../files/files.service'
 import userModel from './mongo/user.mongo.model'
 import { User } from './types/user.interface'
 
@@ -35,12 +37,20 @@ class UserMongoService {
 		}
 	}
 
-	async addUser(newUserData: User) {
+	async addUser(newUserData: User, picture?: UploadedFile | UploadedFile[]) {
 		console.log('Service')
 		try {
+			let filePath: string | null = null
+			if (picture && !Array.isArray(picture)) {
+				filePath = (await filesService.saveFile(picture)) || null
+			}
 			const user = await userModel.create(newUserData)
 			console.log(user)
-			return user
+			const response = {
+				file: filePath,
+				data: user,
+			}
+			return response
 		} catch (e) {
 			console.error(e)
 		}

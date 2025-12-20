@@ -1,5 +1,10 @@
 import { Request, Response } from 'express'
+import { FileArray } from 'express-fileupload'
 import userService from './users.service'
+
+interface FileUploadRequest extends Request {
+	files?: FileArray
+}
 
 class UserController {
 	async getUsers(_: Request, res: Response) {
@@ -15,8 +20,11 @@ class UserController {
 
 	async addUser(req: Request, res: Response) {
 		console.log('Controller')
-		const user = await userService.addUser(req.body)
-		res.status(200).send(user)
+		if (req.files) {
+			const user = await userService.addUser(req.body, req.files[0])
+
+			res.status(200).send(user)
+		}
 	}
 
 	async updateUser(req: Request, res: Response) {

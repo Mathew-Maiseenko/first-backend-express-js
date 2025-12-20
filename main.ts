@@ -1,10 +1,12 @@
 import express, { Application } from 'express'
+import fileUpload from 'express-fileupload'
 import mongoose from 'mongoose'
 import AppConfig from './config/config'
 import userRouter from './src/modules/users/users.router'
 const app: Application = express()
 
 app.use(express.json())
+app.use(fileUpload())
 app.use('/api/users', userRouter)
 
 async function main() {
