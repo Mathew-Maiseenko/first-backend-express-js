@@ -42,12 +42,11 @@ class UserMongoService {
 		try {
 			let filePath: string | null = null
 			if (picture && !Array.isArray(picture)) {
-				filePath = (await filesService.saveFile(picture)) || null
+				filePath = await filesService.saveFile(picture)
 			}
-			const user = await userModel.create(newUserData)
+			const user = await userModel.create({ ...newUserData, photo: filePath })
 			console.log(user)
 			const response = {
-				file: filePath,
 				data: user,
 			}
 			return response

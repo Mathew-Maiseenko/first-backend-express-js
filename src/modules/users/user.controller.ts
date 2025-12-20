@@ -19,9 +19,9 @@ class UserController {
 	}
 
 	async addUser(req: Request, res: Response) {
-		console.log('Controller')
-		if (req.files) {
-			const user = await userService.addUser(req.body, req.files[0])
+		if (req.files && !Array.isArray(req.files)) {
+			console.log(req.files)
+			const user = await userService.addUser(req.body, req.files.photo)
 
 			res.status(200).send(user)
 		}

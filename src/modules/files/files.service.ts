@@ -5,9 +5,9 @@ import { v4 } from 'uuid'
 class FilesService {
 	async saveFile(picture: UploadedFile) {
 		const fileName = v4() + '.jpg'
-		const filePath = path.resolve('..', '..', '..', 'static', fileName)
-		picture.mv(filePath)
-		return filePath
+		const filePath = path.resolve('static')
+		picture.mv(filePath + '/' + fileName)
+		return fileName
 	}
 }
 
